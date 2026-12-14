@@ -44,9 +44,11 @@
     <a href="#viaje" data-i18n="nav.journey">El viaje</a>
     <a href="#datos" data-i18n="nav.facts">Los datos</a>
     <a href="#actua" data-i18n="nav.act">Actúa</a>
+    <a href="#transmedia" data-i18n="tm.nav">Universo transmedia</a>
   </nav>
 
   <div class="nav__right">
+    <a class="tm-mobile" href="#transmedia" data-i18n="tm.mobile">Mapa</a>
     <div class="lang" role="group" aria-label="Idioma / 语言">
       <button type="button" class="lang__btn is-active" data-lang="es" aria-pressed="true">ES</button>
       <span class="lang__sep" aria-hidden="true">/</span>
@@ -451,6 +453,54 @@
         <img src="assets/creditos-foto.jpg" alt="Fotograma de los créditos de la película: generación de vídeo MiniMax H3, programación DeepSeek, texto y guion GPT, interfaz ComfyUI." loading="lazy" width="1400" height="787">
         <figcaption data-i18n="cred.caption">Fotograma final de la película.</figcaption>
       </figure>
+    </div>
+  </section>
+
+  <!-- ── UNIVERSO TRANSMEDIA ──────────────────────────── -->
+  <section class="section tm" id="transmedia" aria-labelledby="tm-title">
+    <div class="wrap">
+      <header class="tm-head">
+        <div><p class="kicker" data-i18n="tm.kicker">Mapa transmedia · Memoria y olvido</p>
+        <h2 class="h2" id="tm-title" data-i18n="tm.title">El viaje de una botella</h2>
+        <p class="tm-claim" data-i18n="tm.claim">Nosotros lo olvidamos, pero la naturaleza no.</p></div>
+        <p class="lead" data-i18n="tm.intro">Una misma historia, tres formas de descubrirla. Navega por el relato audiovisual, la memoria fotográfica y la participación ciudadana.</p>
+      </header>
+      <div class="tm-map">
+        <div class="tm-map__core"><span class="tm-cap" aria-hidden="true">◉</span><div><p class="tm-mini" data-i18n="tm.corelabel">Universo narrativo</p><h3 data-i18n="tm.core">Una huella que permanece</h3></div></div>
+        <div class="tm-branches" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tm-grid"><article class="tm-card" id="tm-web">
+  <div class="tm-visual tm-visual--web"><img src="assets/cap-04-ballena.jpg" width="1400" height="787" loading="lazy" alt=""><span class="tm-visual__label"><span data-i18n="tm.frame">Fotograma del corto</span></span><span class="tm-play" aria-hidden="true">▶</span></div>
+  <div class="tm-card__body"><p class="tm-overline"><span>01</span><span data-i18n="tm.webrole">NARRAR</span></p>
+  <h3 class="h3" data-i18n="tm.webtitle">Web y cortometraje</h3>
+  <p class="tm-desc" data-i18n="tm.webdesc">Un gesto cotidiano abre una historia que continúa bajo el agua.</p>
+  <details open><summary><span data-i18n="tm.websummary">Explorar la historia</span></summary><div class="tm-detail"><p data-i18n="tm.webdetail">La web reúne el corto, su recorrido fotograma a fotograma y los datos que permiten pasar de la ficción a la realidad ambiental.</p><div class="tm-actions"><a class="tm-link" href="#pelicula"><span data-i18n="tm.watch">Ver el corto</span> <span aria-hidden="true">↗</span></a><a class="tm-link" href="#datos"><span data-i18n="tm.facts">Consultar los datos</span> <span aria-hidden="true">↗</span></a></div></div></details></div>
+</article><article class="tm-card" id="tm-book">
+  <div class="tm-visual tm-visual--book"><div class="tm-book" aria-hidden="true"><div class="tm-book__cover"><span>EL VIAJE DE</span><strong>una<br>botella.</strong><i></i><small>FOTOPERIODISMO</small></div><div class="tm-book__page"><b>01 / 02</b><div class="tm-lines"></div><div class="tm-lines tm-lines--short"></div><div class="tm-lines"></div></div></div><span class="tm-visual__label"><span data-i18n="tm.bookmock">Esquema editorial · muestra pendiente</span></span></div>
+  <div class="tm-card__body"><p class="tm-overline"><span>02</span><span data-i18n="tm.bookrole">DOCUMENTAR</span></p>
+  <h3 class="h3" data-i18n="tm.booktitle">Libro de fotoperiodismo</h3>
+  <p class="tm-desc" data-i18n="tm.bookdesc">Del relato a la realidad: las huellas del plástico en nuestro entorno.</p>
+  <details><summary><span data-i18n="tm.booksummary">Explorar el libro</span></summary><div class="tm-detail"><p data-i18n="tm.bookdetail">Fotografías de residuos en lugares reales, acompañadas de información documental. El proyecto aborda los campos de cultivo, la normativa europea sobre tapones unidos y la responsabilidad del reciclaje.</p><p class="tm-note" data-i18n="tm.bookbridge">Pasarela prevista: un código QR en el libro que lleve a Instagram.</p><a class="tm-link" href="#tm-ig" data-tm-open><span data-i18n="tm.booktoig">Explorar la comunidad en el mapa</span> <span aria-hidden="true">→</span></a></div></details></div>
+</article><article class="tm-card" id="tm-ig">
+  <div class="tm-visual tm-visual--ig"><div class="tm-phone" aria-hidden="true"><div class="tm-phone__top"><span></span><i></i><i></i></div><div class="tm-phone__profile"><b>◉</b><div><i></i><i></i></div></div><div class="tm-feed"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tm-phone__bottom">○　□　♡</div></div><div class="tm-story" aria-hidden="true"><small>STORIES</small><strong>¿Verdadero<br>o falso?</strong><i>FACT-CHECKING</i></div><span class="tm-visual__label"><span data-i18n="tm.igmock">Esquema de contenidos · muestra pendiente</span></span></div>
+  <div class="tm-card__body"><p class="tm-overline"><span>03</span><span data-i18n="tm.igrole">PARTICIPAR</span></p>
+  <h3 class="h3" data-i18n="tm.igtitle">Instagram</h3>
+  <p class="tm-desc" data-i18n="tm.igdesc">Fotografías, historias compartidas y verificación de hechos.</p>
+  <details><summary><span data-i18n="tm.igsummary">Explorar Instagram</span></summary><div class="tm-detail"><p data-i18n="tm.igdetail">El feed propone recuperar historias de botellas olvidadas. Las Stories de fact-checking contrastan afirmaciones sobre el plástico con fuentes fiables, y la comunidad puede aportar sus propias fotografías.</p><p class="tm-note" data-i18n="tm.ignote">El acceso al perfil y las publicaciones se incorporará cuando el equipo confirme el enlace público.</p><a class="tm-link" href="#tm-participa"><span data-i18n="tm.igtopeople">Descubrir cómo participar</span> <span aria-hidden="true">→</span></a></div></details></div>
+</article></div>
+        <div class="tm-pasarelas">
+          <h3 class="tm-mini" data-i18n="tm.bridges">Pasarelas · Cómo se conectan</h3>
+          <div class="tm-paths">
+            <div class="tm-path"><span class="tm-path__n">01</span><div><strong data-i18n="tm.p1">Web → Fotolibro / Instagram</strong><p data-i18n="tm.p1d">Este mapa conecta los productos y amplía el relato original.</p></div></div>
+            <div class="tm-path"><span class="tm-path__n">02</span><div><strong data-i18n="tm.p2">Fotolibro → Instagram</strong><p data-i18n="tm.p2d">QR previsto: del soporte impreso a la comunidad digital.</p></div></div>
+            <div class="tm-path"><span class="tm-path__n">03</span><div><strong data-i18n="tm.p3">Público → Instagram</strong><p data-i18n="tm.p3d">Invitación a compartir fotografías y recuperar historias olvidadas.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <aside class="tm-participa" id="tm-participa">
+        <div><p class="tm-mini" data-i18n="tm.participak">Tu mirada también cuenta</p><h3 class="h3" data-i18n="tm.participat">¿Qué botella has encontrado hoy?</h3><p data-i18n="tm.participad">Observa, fotografía y registra el lugar sin alterar el entorno. La participación se plantea a través de Instagram; todavía no hay un canal de envío habilitado.</p></div>
+        <a class="tm-link tm-link--light" href="#tm-ig" data-tm-open><span data-i18n="tm.participac">Ver la propuesta de Instagram</span> <span aria-hidden="true">↗</span></a>
+      </aside>
+      <div class="tm-footer"><p data-i18n="tm.status">Mapa de trabajo · Las muestras del fotolibro, el feed y los enlaces públicos se incorporarán tras su validación por el equipo.</p><button class="tm-print" type="button" data-tm-print><span data-i18n="tm.print">Imprimir / guardar mapa en PDF</span> <span aria-hidden="true">↓</span></button></div>
     </div>
   </section>
 

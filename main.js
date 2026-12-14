@@ -291,6 +291,51 @@
   /* ── 5. Cambio de idioma ES / 中文 ─────────────────────── */
 
   const zh = {
+    "tm.nav": "跨媒体世界",
+    "tm.mobile": "地图",
+    "tm.frame": "短片真实画面",
+    "tm.bookmock": "版式示意 · 待加入真实样稿",
+    "tm.igmock": "内容示意 · 待加入真实样稿",
+    "tm.webdetail": "网站汇集短片、逐帧旅程及环境数据，将故事与现实联系起来。",
+    "tm.watch": "观看短片",
+    "tm.facts": "查看数据",
+    "tm.webrole": "叙事",
+    "tm.webtitle": "网站与短片",
+    "tm.webdesc": "一个日常动作开启了一段在水下继续的故事。",
+    "tm.websummary": "探索故事",
+    "tm.bookdetail": "在真实地点拍摄废弃物，并配以纪实资料。项目涉及农田、欧洲连接式瓶盖规定以及回收责任。",
+    "tm.bookbridge": "计划中的连接路径：摄影书中的二维码引导至 Instagram。",
+    "tm.booktoig": "在地图中探索社群",
+    "tm.bookrole": "记录",
+    "tm.booktitle": "摄影纪实书",
+    "tm.bookdesc": "从故事走向现实：塑料在我们生活环境中留下的痕迹。",
+    "tm.booksummary": "探索摄影书",
+    "tm.igdetail": "主页关注被遗忘的塑料瓶故事；事实核查 Stories 通过可靠来源辨别相关说法，社群也可以贡献自己的照片。",
+    "tm.ignote": "待小组确认公开链接后，将补充账号及帖子入口。",
+    "tm.igtopeople": "了解参与方式",
+    "tm.igrole": "参与",
+    "tm.igtitle": "Instagram",
+    "tm.igdesc": "摄影、共同分享的故事与事实核查。",
+    "tm.igsummary": "探索 Instagram",
+    "tm.kicker": "跨媒体地图 · 记忆与遗忘",
+    "tm.title": "一个瓶子的旅程",
+    "tm.claim": "我们遗忘了它，但自然没有。",
+    "tm.intro": "同一个故事，三种探索方式：视听叙事、摄影记录与公众参与。",
+    "tm.corelabel": "叙事世界",
+    "tm.core": "一道持续存在的痕迹",
+    "tm.bridges": "连接路径 · 媒介如何相连",
+    "tm.p1": "网站 → 摄影书 / Instagram",
+    "tm.p1d": "本地图连接三个产品，并扩展原有故事。",
+    "tm.p2": "摄影书 → Instagram",
+    "tm.p2d": "计划通过二维码，从印刷媒介进入数字社群。",
+    "tm.p3": "公众 → Instagram",
+    "tm.p3d": "邀请公众分享摄影作品，重新发现被遗忘的故事。",
+    "tm.participak": "你的视角同样重要",
+    "tm.participat": "今天，你发现了怎样的塑料瓶？",
+    "tm.participad": "观察、拍照并记录地点，不改变现场环境。计划通过 Instagram 参与，目前尚未启用投稿渠道。",
+    "tm.participac": "查看 Instagram 参与方案",
+    "tm.status": "开发版地图 · 摄影书、Feed 的真实样稿和公开链接将在小组确认后补充。",
+    "tm.print": "打印 / 保存地图 PDF",
     'nav.film': '影片',
     'nav.journey': '旅程',
     'nav.facts': '数据',
@@ -434,6 +479,31 @@
   const urlLang = new URLSearchParams(location.search).get('lang');
   const initialLang = (urlLang === 'zh' || urlLang === 'es') ? urlLang : saved;
   if (initialLang === 'zh') applyLang('zh');
+
+  /* ── Mapa transmedia ────────────────────────────────────── */
+  $('[data-tm-open]').forEach(link => {
+    link.addEventListener('click', () => {
+      const target = document.getElementById(link.hash.slice(1));
+      const details = target && $('details', target);
+      if (details) details.open = true;
+    });
+  });
+  const printButton = $('[data-tm-print]');
+  if (printButton) {
+    let savedDetails = null;
+    const restoreMap = () => {
+      document.documentElement.classList.remove('tm-printing');
+      if (savedDetails) savedDetails.forEach(([el, wasOpen]) => { el.open = wasOpen; });
+      savedDetails = null;
+    };
+    window.addEventListener('afterprint', restoreMap);
+    printButton.addEventListener('click', () => {
+      savedDetails = $('#transmedia details').map(el => [el, el.open]);
+      savedDetails.forEach(([el]) => { el.open = true; });
+      document.documentElement.classList.add('tm-printing');
+      try { window.print(); } finally { restoreMap(); }
+    });
+  }
 
   /* ── 6. Detalles finales ─────────────────────────────────── */
 
