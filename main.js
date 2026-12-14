@@ -291,6 +291,31 @@
   /* ── 5. Cambio de idioma ES / 中文 ─────────────────────── */
 
   const zh = {
+    "tm2.bk0": "南非 · 路易波士茶",
+    "tm2.bkd0": "农业种植区遗弃的塑料及其对农田土壤的潜在影响。",
+    "tm2.bk1": "瓦伦西亚 · 地中海",
+    "tm2.bkd1": "连接式瓶盖，以及环保设计与垃圾遗弃行为之间的差异。",
+    "tm2.bk2": "上海 · 街道",
+    "tm2.bkd2": "街道废弃物、垃圾收集设施与个人回收习惯。",
+    "tm2.booksource": "来自摄影书初稿的三个章节。初稿图片标注为 Gemini；作为纪实摄影展示前须核实来源及标注。",
+    "tm2.prot": "界面方案 · 并非已发布的账号",
+    "tm2.feed": "01 · 主页及 Feed",
+    "tm2.bio": "被遗忘物件的档案。摄影、环境与记忆。",
+    "tm2.feednote": "六个小组摄影素材位置；当前不是实际图片。",
+    "tm2.post": "02 · 独立帖子",
+    "tm2.photoplace": "待加入摄影图",
+    "tm2.loc": "地点",
+    "tm2.coords": "坐标",
+    "tm2.pendingcoords": "待确认",
+    "tm2.credit": "作者 / 标记",
+    "tm2.pendingcredit": "待核实",
+    "tm2.caption": "配文方向示例：即使瓶盖与瓶身相连，饮料容器仍可能被遗弃。消费之后，它去了哪里？",
+    "tm2.stories": "03 · 事实核查 Stories",
+    "tm2.quiz": "连接式瓶盖本身就能消除所有塑料垃圾吗？",
+    "tm2.yes": "正确",
+    "tm2.no": "错误",
+    "tm2.answer": "错误。连接式瓶盖并不能防止整个瓶子被遗弃。该规定适用于特定饮料容器，并不覆盖所有塑料废弃物。",
+    "tm2.source": "来源：欧盟指令 2019/904",
     "tm.nav": "跨媒体世界",
     "tm.mobile": "地图",
     "tm.frame": "短片真实画面",
@@ -486,6 +511,14 @@
       const target = document.getElementById(link.hash.slice(1));
       const details = target && $('details', target);
       if (details) details.open = true;
+    });
+  });
+  $('[data-tm-answer]').forEach(button => {
+    button.addEventListener('click', () => {
+      const group = button.closest('.tm2-sub');
+      $('[data-tm-answer]', group).forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      const feedback = $('[data-tm-feedback]', group);
+      feedback.hidden = false;
     });
   });
   const printButton = $('[data-tm-print]');
